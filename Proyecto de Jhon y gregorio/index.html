@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JYG SPORT | La pasión del deporte</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="logo">JYG<span>SPORT</span></div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="admin.html" id="navAdmin" class="hidden">Administración</a>
+        </nav>
+        <div class="user-area">
+            <span id="userInfo">Invitado</span>
+            <button id="btnLogin" class="btn btn-outline">Iniciar sesión</button>
+            <button id="btnRegister" class="btn btn-primary">Registrarse</button>
+            <button id="btnLogout" class="btn btn-outline hidden">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="tag">EQUÍPATE • ENTRENA • SUPÉRATE</span>
+            <h1>Vive el deporte, <span>alcanza tus metas.</span></h1>
+            <p>Encuentra los mejores artículos deportivos de tus marcas favoritas. Calidad, comodidad y rendimiento en un solo lugar.</p>
+            <a href="#catalogo" class="btn btn-primary">Explorar productos</a>
+        </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="categories">
+        <h2>Encuentra lo que necesitas</h2>
+        <div class="category-list">
+            <button type="button" class="category-btn" data-categoria="Calzado deportivo">👟 Calzado deportivo</button>
+            <button type="button" class="category-btn" data-categoria="Ropa deportiva">👕 Ropa deportiva</button>
+            <button type="button" class="category-btn" data-categoria="Balones">⚽ Balones</button>
+            <button type="button" class="category-btn" data-categoria="Entrenamiento">🏋️ Entrenamiento</button>
+            <button type="button" class="category-btn" data-categoria="Accesorios">🎒 Accesorios</button>
+        </div>
+    </section>
+
+    <!-- CATALOGO -->
+    <main class="container" id="catalogo">
+        <div class="section-title">
+            <div>
+                <span class="tag">NUESTROS PRODUCTOS</span>
+                <h2>Catálogo deportivo</h2>
+                <p>Las mejores marcas y artículos para tu rendimiento.</p>
+            </div>
+        </div>
+        <div class="filters">
+            <input type="search" id="searchProduct" placeholder="Buscar productos o marcas...">
+            <select id="filterCategory">
+                <option value="">Todas las categorías</option>
+                <option value="Calzado deportivo">Calzado deportivo</option>
+                <option value="Ropa deportiva">Ropa deportiva</option>
+                <option value="Balones">Balones</option>
+                <option value="Entrenamiento">Entrenamiento</option>
+                <option value="Accesorios">Accesorios</option>
+            </select>
+        </div>
+        <p id="catalogMessage" class="message">Cargando productos...</p>
+        <div id="productList" class="product-grid"></div>
+        <div id="emptyCatalog" class="empty hidden">No se encontraron productos.</div>
+    </main>
+
+    <!-- DETALLE DEL PRODUCTO -->
+    <section id="productDetail" class="detail-panel hidden">
+        <div class="detail-content">
+            <button id="closeDetail" class="close-btn">✕</button>
+            <img id="detailImage" src="" alt="Producto deportivo">
+            <div>
+                <span id="detailCategory" class="tag"></span>
+                <h2 id="detailName"></h2>
+                <p id="detailDescription"></p>
+                <h3 id="detailPrice"></h3>
+                <p id="detailStock"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="about">
+        <span class="tag">CONÓCENOS</span>
+        <h2>La pasión del deporte está en ti.</h2>
+        <p>JYG SPORT es una tienda deportiva multimarca dedicada a la compra, venta y distribución de artículos deportivos. Ofrecemos variedad de productos, calidad y precios competitivos para deportistas y personas que disfrutan de la actividad física.</p>
+    </section>
+
+    <!-- MODAL DE AUTENTICACIÓN -->
+    <section id="authSection" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeAuth" class="close-btn">✕</button>
+            <h2 id="authTitle">Iniciar sesión</h2>
+            <p id="authDescription">Ingresa a tu cuenta de JYG SPORT.</p>
+            <form id="authForm" data-mode="login">
+                <label for="authName" id="nameLabel" class="hidden">Nombre completo</label>
+                <input type="text" id="authName" placeholder="Nombre completo" class="hidden">
+                <label for="authEmail">Correo electrónico</label>
+                <input type="email" id="authEmail" placeholder="correo@ejemplo.com" required>
+                <label for="authPassword">Contraseña</label>
+                <input type="password" id="authPassword" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                <button type="submit" class="btn btn-primary full">
+                    <span id="authButtonText">Ingresar</span>
+                </button>
+            </form>
+            <p id="authSwitch">
+                ¿No tienes cuenta?
+                <button id="switchAuth" class="text-btn" type="button">Regístrate aquí</button>
+            </p>
+            <p id="authMessage" class="message"></p>
+        </div>
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <div class="logo">JYG<span>SPORT</span></div>
+        <p>La pasión del deporte.</p>
+        <p>© 2026 JYG SPORT. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | JYG SPORT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body class="admin-page">
+
+    <header class="header">
+        <div class="logo">JYG<span>SPORT</span></div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#catalogo">Catálogo</a>
+            <a href="admin.html" id="navAdmin" class="hidden">Administración</a>
+        </nav>
+        <div class="user-area">
+            <span id="userInfo">Invitado</span>
+            <a href="login.html" id="btnLogin" class="btn btn-outline">Iniciar sesión</a>
+            <button id="btnLogout" class="btn btn-outline hidden">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <section id="adminPanel" class="admin-section hidden">
+        <div class="container">
+            <span class="tag">PANEL PRIVADO</span>
+            <h2>Administración de productos</h2>
+            <p>Gestiona el inventario de JYG SPORT.</p>
+
+            <div class="admin-card">
+                <h3 id="productFormTitle">Agregar nuevo producto</h3>
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <label for="productName">Nombre del producto</label>
+                    <input type="text" id="productName" placeholder="Ej: Tenis deportivos" maxlength="60" required>
+                    <label for="productBrand">Marca</label>
+                    <input type="text" id="productBrand" placeholder="Ej: Nike, Adidas, Puma" required>
+                    <label for="productCategory">Categoría</label>
+                    <select id="productCategory" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Calzado deportivo">Calzado deportivo</option>
+                        <option value="Ropa deportiva">Ropa deportiva</option>
+                        <option value="Balones">Balones</option>
+                        <option value="Entrenamiento">Entrenamiento</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+                    <label for="productDescription">Descripción (máximo 11 palabras: talla, color, tela y estilo)</label>
+                    <textarea id="productDescription" placeholder="Ej: Talla M, rojo, poliéster dry-fit, estilo manga corta." required></textarea>
+                    <label for="productPrice">Precio (COP)</label>
+                    <input type="number" id="productPrice" min="1" step="1" placeholder="150000" required>
+                    <label for="productStock">Cantidad disponible</label>
+                    <input type="number" id="productStock" min="0" step="1" placeholder="10" required>
+                    <label for="productImage">URL de la imagen</label>
+                    <input type="url" id="productImage" placeholder="https://ejemplo.com/imagen.jpg" required>
+                    <div class="form-actions">
+                        <button type="submit" id="saveProduct" class="btn btn-primary">Guardar producto</button>
+                        <button type="button" id="cancelEdit" class="btn btn-outline hidden">Cancelar edición</button>
+                        <button type="button" id="btnSeed" class="btn btn-outline">Cargar productos de ejemplo</button>
+                    </div>
+                </form>
+                <p id="productMessage" class="message"></p>
+            </div>
+
+            <h3>Productos registrados</h3>
+            <div id="adminProductList" class="admin-list"></div>
+        </div>
+    </section>
+
+    <section id="accessDenied" class="empty hidden">
+        <h2>Acceso restringido</h2>
+        <p>Debes iniciar sesión como administrador para ver esta página.</p>
+        <a href="login.html" class="btn btn-primary">Iniciar sesión</a>
+    </section>
+
+    <footer>
+        <div class="logo">JYG<span>SPORT</span></div>
+        <p>© 2026 JYG SPORT. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
